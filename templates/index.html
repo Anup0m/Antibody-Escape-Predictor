@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antibody Escape Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-mesh">
+        <div class="blob color-var1"></div>
+        <div class="blob color-var2"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <div class="header-icon">🧬</div>
+            <h1>Escape Predictor</h1>
+            <p>Evaluate coronavirus variants via Machine Learning bindings mapping.</p>
+        </header>
+
+        <section class="card form-card">
+            <form id="prediction-form">
+                <div class="input-group">
+                    <label for="binds_to">Binds To (Variants)</label>
+                    <textarea 
+                        id="binds_to" 
+                        name="binds_to" 
+                        placeholder="e.g. SARS-CoV2_WT; SARS-CoV2_Alpha; HKU1" 
+                        rows="3"
+                        required></textarea>
+                    <small>Separate multiple variants using a semicolon (;)</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="doesnt_bind_to">Escape Sites (Doesn't Bind / Not Neutralising)</label>
+                    <textarea 
+                        id="doesnt_bind_to" 
+                        name="doesnt_bind_to" 
+                        placeholder="e.g. SARS-CoV2_Omicron-BA1" 
+                        rows="3"></textarea>
+                    <small>Optional. Leave blank if none observed.</small>
+                </div>
+
+                <button type="submit" id="submit-btn" class="primary-btn">
+                    <span class="btn-text">Run Prediction</span>
+                    <div class="spinner hidden"></div>
+                </button>
+            </form>
+        </section>
+
+        <!-- Prediction Result Section: Hidden by default -->
+        <section class="card result-card hidden" id="result-section">
+            <div class="result-header">
+                <h2>Prediction Result</h2>
+                <div class="badge" id="result-badge">Evaluation Complete</div>
+            </div>
+            
+            <div class="result-metrics">
+                <div class="metric">
+                    <h3 id="class-prediction">-</h3>
+                    <span>Final Outcome</span>
+                </div>
+                <div class="metric">
+                    <h3 id="prob-escape-val">-%</h3>
+                    <span>Escape Probability</span>
+                </div>
+                <div class="metric">
+                    <h3 id="num-binds-val">0</h3>
+                    <span>Sites Bound</span>
+                </div>
+            </div>
+            
+            <button id="reset-btn" class="secondary-btn">Evaluate Another Antibody</button>
+        </section>
+        
+        <div class="toast hidden" id="toast-message"></div>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
