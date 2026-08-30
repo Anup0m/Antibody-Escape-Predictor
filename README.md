@@ -88,8 +88,8 @@ Clone the repository and install required dependencies:
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/antibody-escape-predictor.git
-cd antibody-escape-predictor
+git clone https://github.com/Anup0m/Antibody-Escape-Predictor.git
+cd Antibody-Escape-Predictor
 
 # (Optional) Create a virtual environment
 python -m venv venv
